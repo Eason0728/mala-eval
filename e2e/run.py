@@ -33,7 +33,8 @@ from clickmap import ClickMap, KEY_JS                                  # noqa: E
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHOTS = os.path.join(ROOT, 'e2e', 'artifacts')
-PORT = 8799
+# 8799 在 Mac mini 上是正式服務的埠（2026-12-23 驗證時發現），不可寫死；E2E_PORT 可改，預設挑一個不衝突的。
+PORT = int(os.environ.get('E2E_PORT', '9261'))
 BASE = f'http://localhost:{PORT}/'
 
 RESULTS = []
